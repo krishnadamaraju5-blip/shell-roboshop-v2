@@ -9,7 +9,12 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
 
-echo "$(timestamp) [INFO] ====Script Started Execution====" | tee -a $logs_file
+if [ $user_id -ne 0 ]; then
+	echo "Please run the script with administrative privileges"
+	exit 1
+fi
+
+mkdir -p $logs_folder
 
 timestamp() {
 	date "+%F %T"
@@ -23,6 +28,7 @@ validate() {
 		echo -e "$(timestamp) [INFO]  ${2}......${G}success${N}" | tee -a $logs_file
 	fi
 }
+echo "$(timestamp) [INFO] ====Script Started Execution====" | tee -a $logs_file
 
 dnf module disable nodejs -y &>>$logs_file
 dnf module enable nodejs:24 -y &>>$logs_file
