@@ -47,8 +47,6 @@ sed -i 's/127.0.0.1/0.0.0.0/' /etc/mongod.conf
 systemctl restart mongod &>> $logs_file
 validate $? "Restarting Mongod"
 
-systemctl status mongod
-ss -lntp | grep 27017
 
 echo "$(timestamp) [INFO] Script completed at $SECONDS" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====Script Completed Execution====" | tee -a $logs_file

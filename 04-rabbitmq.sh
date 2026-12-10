@@ -38,12 +38,6 @@ systemctl enable rabbitmq-server &>> $logs_file
 systemctl start rabbitmq-server &>> $logs_file
 validate $? "Starting Rabbitmq server"
 
-systemctl status rabbitmq-server 
-validate $? "Status of Rabbitmq server"
-
-ss -lntp | grep 5672
-rabbitmqctl list_users
-
 echo "$(timestamp) [INFO] Script completed at $SECONDS" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====Script Completed Execution====" | tee -a $logs_file
 

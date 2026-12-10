@@ -41,12 +41,6 @@ systemctl enable redis &>> $logs_file
 systemctl start redis &>> $logs_file
 validate $? "Starting Redis"
 
-systemctl status redis 
-validate $? "Status of Redis
-
-ss -lntp | grep 6379
-
-redis-cli ping
 
 echo "$(timestamp) Scipt completed execution at $SECONDS" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====Script Completed Execution ======" | tee -a $logs_file
