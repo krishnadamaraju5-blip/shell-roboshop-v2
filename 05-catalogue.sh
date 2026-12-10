@@ -30,13 +30,13 @@ validate(){
 
 echo "$(timestamp) [INFO] ====Script started Execution====" | tee -a $logs_file
 
-dnf module disable nodejs -y
-dnf module enable nodejs:24 -y
-dnf install nodejs -y
-validate $? "Installing nodejs"
+dnf module disable nodejs -y &>> $logs_file
+dnf module enable nodejs:24 -y &>> $logs_file
+dnf install nodejs -y &>> $logs_file
+validate $? "Installing nodejs" &>> $logs_file
 
 
-id roboshop
+id roboshop &>> $logs_file
 if [ $? -ne 0 ]; then
     useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop
     validate $? "Creating Application user"
