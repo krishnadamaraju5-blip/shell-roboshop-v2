@@ -10,7 +10,7 @@ echo "Creating instance: $instance"
 instance_id=$(aws ec2 run-instances \
     --image-id $ami_id \
     --instance-type $instance_type \
-    --security-groups roboshop-common "${instance}-${domain_name}"  \
+    --security-groups roboshop-common "roboshop-${instance}"  \
     --query 'Instances[].InstanceId' \
     --output text)
 echo "$instance instance id is: $instance_id"
