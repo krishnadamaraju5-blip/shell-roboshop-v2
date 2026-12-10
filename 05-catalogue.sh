@@ -56,7 +56,9 @@ validate $? "Unzipping the code"
 npm install &>> $logs_file
 validate $? "Installing Dependencies"
 
-sed -i "s/DOMAIN_NAME/$domain_name/g" "/etc/systemd/system/catalogue.service"
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/catalogue.service"
+
+cp "$scripts_dir/catalogue.service" "/etc/systemd/system/catalogue.service"
 
 echo "$(timestamp) [INFO] Script completed at $SECONDS" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====Script Completed Execution====" | tee -a $logs_file
