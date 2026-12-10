@@ -25,6 +25,7 @@ validate(){
 	exit 1
 	else
 	echo -e "$(timestamp) [INFO] ${2}.....${G}success${N}" | tee -a $logs_file
+	fi
 }
 
 echo "$(timestamp) [INFO] ====Script Started Execution====" | tee -a $logs_file
