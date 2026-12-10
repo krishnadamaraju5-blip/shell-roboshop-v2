@@ -3,8 +3,10 @@
 ami_id="ami-0055977a6e828a4f4"
 instance_type="t3.micro"
 domain_name="daws92s.cloud"
+hosted_zone="Z00465481VWRQZXCOQUPB"
 
-for instance in $@; do
+for instance in $@; 
+do
 	echo "Creating instance: $instance"
 	instance_id=$(aws ec2 run-instances \
 		--image-id $ami_id \
@@ -14,5 +16,34 @@ for instance in $@; do
 		--query 'Instances[].InstanceId' \
 		--output text)
 	echo "$instance instance id is: $instance_id"
+	
+if [ $instance != "frontend"]; then
+    IP=$(aws ec2 describe-instances \
+    --instance-ids "$instance_id" \
+    --query 'Reservations[].Instances[].PrivateIpAddress' \
+    --output text)
+	r53_record= "$IP"
+else
+    IP=$(aws ec2 describe-instances \
+    --instance-ids "$instance_id" \
+    --query 'Reservations[].Instances[].PublicIpAddress' \
+    --output text)
+	r53_record="$IP"
 
+aws route53 change-resource-record-sets \
+    --hosted-zone-id "$hosted_zone" \
+    --change-batch '{
+        "Changes": [{
+            "Action": "UPSERT",
+            "ResourceRecordSet": {
+                "Name": "'${instance}.${domain_name}'",
+                "Type": "A",
+                "TTL": 1,
+                "ResourceRecords": [
+                    {"Value": "'$IP'"}
+                ]
+            }
+        }]
+    }'
+echo "r53_record"
 done
