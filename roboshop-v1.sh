@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 
 ami_id="ami-0055977a6e828a4f4"
 instance_type="t3.micro"
@@ -17,7 +17,7 @@ do
 		--output text)
 	echo "$instance instance id is: $instance_id"
 	
-if [ $instance != "frontend"]; then
+if [ $instance != "frontend" ]; then
     IP=$(aws ec2 describe-instances \
     --instance-ids "$instance_id" \
     --query 'Reservations[].Instances[].PrivateIpAddress' \
@@ -29,6 +29,7 @@ else
     --query 'Reservations[].Instances[].PublicIpAddress' \
     --output text)
 	r53_record="$IP"
+fi
 
 aws route53 change-resource-record-sets \
     --hosted-zone-id "$hosted_zone" \
@@ -45,5 +46,5 @@ aws route53 change-resource-record-sets \
             }
         }]
     }'
-echo "r53_record"
+echo "$r53_record"
 done
