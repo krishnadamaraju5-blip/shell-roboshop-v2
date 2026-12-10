@@ -22,7 +22,7 @@ if [ $instance != "frontend" ]; then
     --instance-ids "$instance_id" \
     --query 'Reservations[].Instances[].PrivateIpAddress' \
     --output text)
-	r53_record= "$IP"
+	r53_record="$IP"
 else
     IP=$(aws ec2 describe-instances \
     --instance-ids "$instance_id" \
