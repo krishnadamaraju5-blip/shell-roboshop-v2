@@ -3,7 +3,7 @@
 user_id=$(id -u)
 logs_folder="/var/log/roboshop"
 logs_file="${logs_folder}/${0}.log"
-scripts_dir="S(dirname "$(realpath "$0")")"
+scripts_dir="$(dirname "$(realpath "$0")")"
 R="\e[31m"
 G="\e[32m"
 Y="\e[33m"
@@ -55,7 +55,7 @@ validate $? "Unzipping the code"
 npm install &>> $logs_file
 validate $? "Installing dependencies"
 
-sed -i "/s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/cart.service"
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/cart.service"
 cp "$scripts_dir/cart.service" "/etc/systemd/system/cart.service"
 
 systemctl daemon-reload &>>$logs_file
