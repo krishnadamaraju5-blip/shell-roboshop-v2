@@ -28,7 +28,7 @@ validate(){
     fi
 }
 
-cp "$scripts_dir/rabbimq.repo" "/etc/yum.repos.d/rabbitmq.repo" &>> $logs_file
+cp "$scripts_dir/rabbitmq.repo" "/etc/yum.repos.d/rabbitmq.repo" &>> $logs_file
 validate $? "Copying Rabbitmq repo"
 
 dnf install erlang rabbitmq-server -y &>> $logs_file
