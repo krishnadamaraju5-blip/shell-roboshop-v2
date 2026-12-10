@@ -29,6 +29,8 @@ validate(){
 	fi
 }
 
+echo "$(timestamp) [INFO] ====Script Started Execution ======" | tee -a $logs_file
+
 dnf module enable mysql:8.4 -y &>> $logs_file
 dnf install mysql-server -y &>> $logs_file
 validate $? "Installing mysql"
@@ -41,3 +43,5 @@ mysql_secure_installation --set-root-pass RoboShop@1 &>> $logs_file
 validate $? "Setting Root password"
 
 
+echo "$(timestamp) Scipt completed execution at $SECONDS" | tee -a $logs_file
+echo "$(timestamp) [INFO] ====Script Completed Execution ======" | tee -a $logs_file
