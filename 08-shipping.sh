@@ -52,9 +52,10 @@ else
 	echo -e "$(timestamp) [INFO] Application user already exists ${Y}SKIPPING${N}" | tee -a $logs_file
 fi
 
+rm -rf /app
 mkdir /app
 curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip &>> $logs_file
-validate $? "Downlongind the Code"
+validate $? "Downloading the Code"
 cd /app
 unzip /tmp/shipping.zip &>> $logs_file
 validate $? "Unzipping the Code"
