@@ -1,6 +1,5 @@
 #!/bin/bash
 
-app_name="frontend"
 source ./common.sh
 check_root
 
@@ -22,8 +21,8 @@ unzip /tmp/frontend.zip &>> $logs_file
 validate $? "Downloading and Unzipping the code"
 
 
-sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/roboshop.conf"
-cp "$script_dir/roboshop.conf" "/etc/nginx/default.d/roboshop.conf"
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/roboshop.conf"
+cp "$scripts_dir/roboshop.conf" "/etc/nginx/default.d/roboshop.conf"
 validate $? "Copied roboshop config"
 
 nginx -t &>> $logs_file
