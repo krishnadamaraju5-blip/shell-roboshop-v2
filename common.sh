@@ -82,7 +82,7 @@ validate $? "Removing Old Code"
 mkdir -p /app
 validate $? "Creating app directory"
 
-curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/$app_name-v4.zip &>> $logs_file
+curl -L -o "/tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/$app_name-v4.zip" &>> $logs_file
 validate $? "Downloading $app_name"
 
 cd /app
@@ -95,7 +95,7 @@ validate $? "Unzipping $app_name"
 systemd_setup(){
 
 	sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/$app_name.service"
-	cp "$script_dir/$app_name.service" "/etc/systemd/system/$app_name.service"
+	cp "$scripts_dir/$app_name.service" "/etc/systemd/system/$app_name.service"
 	systemctl daemon-reload &>> $logs_file
 	systemctl enable $app_name &>> $logs_file
 	systemctl start $app_name &>> $logs_file
