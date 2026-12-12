@@ -77,13 +77,17 @@ else
 fi
 
 rm -rf /app 
+validate $? "Removing Old Code"
+
 mkdir -p /app
+validate $? "Creating app directory"
+
 curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/$app_name-v4.zip &>> $logs_file
-validate $? "Downloading the code"
+validate $? "Downloading $app_name"
 
 cd /app
-unzip /tmp/$app_name.zip &>> $logs_file
-validate $? "Unzipping the code"
+unzip "/tmp/$app_name.zip" &>> $logs_file
+validate $? "Unzipping $app_name"
 
 }
 
